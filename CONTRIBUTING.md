@@ -1,39 +1,9 @@
-# Contributing to claude-youtube
+# Contributing
 
-Thanks for your interest in contributing! Here's how to get involved.
+1. Branch from `main`. Read [CLAUDE.md](CLAUDE.md): it is the index of every rule.
+2. Set up: `pip install -r requirements.txt`, then `python pp.py setup`.
+3. Make the change where its rule or feature lives, and add one line to [CHANGELOG.md](CHANGELOG.md).
+4. Go through [docs/checklists/done.md](docs/checklists/done.md).
+5. Open a pull request with the template. Never commit keys, renders or anything from the workspace.
 
-## Reporting Bugs
-
-Open a [GitHub Issue](https://github.com/AgriciDaniel/claude-youtube/issues) with:
-
-- Your OS and Python version
-- The full error output (copy from terminal)
-- The command or step that failed
-
-## Suggesting Features
-
-Use [GitHub Discussions](https://github.com/AgriciDaniel/claude-youtube/discussions) for feature ideas and questions.
-
-## Pull Requests
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Make your changes
-4. Test with a sample YouTube channel before submitting
-5. Submit a PR with a clear description of what changed and why
-
-### Development Setup
-
-```bash
-git clone https://github.com/YOUR_USERNAME/claude-youtube.git
-cd claude-youtube
-bash install.sh
-```
-
-### Guidelines
-
-- All Python scripts should output JSON for Claude Code to parse
-- Sub-skills are `.md` files in `sub-skills/`, not separate SKILL.md directories
-- SKILL.md must stay under 500 lines
-- Reference files should be focused and under 200 lines
-- Follow kebab-case naming for all directories and files
+Found a bug? Open an issue with your OS, the command, and its full output.

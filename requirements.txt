@@ -1,11 +1,13 @@
-# Python 3.11+ (uses tomllib). System tools: ffmpeg, ffprobe, Node 18+ (for src/video/engine).
-edge-tts>=7.4             # audio: default voice
+# Python 3.11+ (uses tomllib). System tools: ffmpeg, ffprobe, Node 18+, Chrome (for src/video/engine).
+numpy                     # audio
+scipy                     # audio
+kokoro-onnx               # audio: free local voice (skip it if you record your own)
+soundfile                 # audio: needed by kokoro-onnx
 certifi
 google-api-python-client  # publish + src/research/youtube_data
 google-auth
 google-auth-oauthlib      # src/publish/get_token.py (run once on your own computer)
 # optional:
-# faster-whisper          # src/audio/align.py exact sentence timings for Gemini/manual audio
 # youtube-transcript-api  # src/research/youtube_data/fetch_transcript.py
 yt-dlp                    # compare: captions + storyboard frames (+ video on your own PC)
 Pillow                    # compare: contact sheets

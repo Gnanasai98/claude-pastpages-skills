@@ -1,6 +1,6 @@
 # Architecture overview
 
-**Summary:** a gated pipeline that turns a picked title into a long-form history video. One slash
+**Summary:** a gated pipeline that turns a picked title into a realistic 3D Short. One slash
 command = one stage = one short session ([COST-01]). Code does the mechanical work through `pp.py`
 ([COST-02]); Claude does judgment only ([COST-03]); the owner approves at every gate ([GATE-00]).
 
@@ -9,7 +9,7 @@ command = one stage = one short session ([COST-01]). Code does the mechanical wo
 ```bash
 cp .env.example .env            # fill only the keys you use
 pip install -r requirements.txt
-python pp.py setup              # once per machine: engine deps, channel art and sfx
+python pp.py setup              # once per machine: film engine packages and libraries
 python pp.py status             # where every episode is and what is waiting
 python pp.py --help             # every subcommand
 ```
@@ -23,7 +23,7 @@ python pp.py --help             # every subcommand
 5. `pp.py`: the subcommand that runs the code for that feature.
 
 More: [paths.md](paths.md) (root vs src), [flow.md](flow.md) (how a command runs, stages, data flow),
-[components.md](components.md) (channel profile, render engine, external services).
+[components.md](components.md) (channel profile, film engine, external services).
 
 ## Repository layout
 
@@ -33,25 +33,23 @@ architecture": the folder names say what the system does, not which framework it
 ```
 .claude/commands/   slash commands. Thin: each one says "read src/core/SKILL.md, then src/<feature>/SKILL.md"
 .claude-plugin/     plugin manifest (points at .claude/commands)
-.github/            workflows (TTS smoke test), issue and PR templates
+.github/            docs check, issue and PR templates
 pp.py               the single entry point for all code; puts src/ on the import path
 .env.example        every env var the code reads (copy to .env, never commit .env)
 requirements.txt    Python deps; Node deps live in src/video/engine/package.json
 workspace/          runtime data, git-ignored (or wherever PP_WORKSPACE points)
 src/
-  core/        router SKILL.md, config, episode state + gates, script markup, YouTube auth + quota
+  core/        router SKILL.md, config, episode state + gates, script format, the film folder, YouTube auth + quota
   channels/    swappable channel profiles (past-pages/ is ours) + upstream channel templates
   research/    daily snapshot, YouTube Data API scripts, analytics references
-  ideas/       title ideas, /pick, length and pace menu
-  script/      researcher / outliner / writer / reviewer roles, script_stats.py
-  audio/       TTS providers, sentence alignment, loudness envelope
-  storyboard/  beats, beat table, beat builder kit
-  video/       Remotion engine, render.sh, mix, QA, range re-render
-  publish/     metadata, thumbnail brief, PRIVATE uploader, OAuth helper
+  ideas/       title ideas, /pick, length menu
+  script/      researcher / writer / reviewer roles, script_stats.py
+  audio/       local voice or the owner's recording, word times, music and effects
+  video/       the 3D film: engine/ (example film, editor page, renderer), film.py, checklist
+  publish/     metadata, cover brief, PRIVATE uploader, OAuth helper
   compare/     /compare-video, /compare-channel, /compare-channel-strats
   growth/      advisory commands: /audit /strategy /calendar /monetize
-  shorts/      /shorts, /repurpose
-  _unused/     upstream install scripts, kept for reference only
+  shorts/      /shorts, /repurpose (plans clips from long videos)
 ```
 
 Each feature folder has the same shape:
@@ -59,6 +57,6 @@ Each feature folder has the same shape:
 ```
 src/<feature>/
   SKILL.md       what Claude does for this command: steps, inputs, outputs, the gate. Short.
-  *.py / *.sh    the mechanical code, called through pp.py
+  *.py           the mechanical code, called through pp.py
   references/    long knowledge Claude reads only when SKILL.md points to it
 ```

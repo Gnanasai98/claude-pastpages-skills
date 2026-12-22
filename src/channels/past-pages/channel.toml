@@ -6,8 +6,8 @@
 [channel]
 name = "Past Pages"
 youtube_id = "UCyw0dkN7hpNI0_gHSAHdUJw"
-niche = "long-form weird and dark history"
-formats = ["long (8-12 min, main)", "short (cut-down, secondary)"]
+niche = "weird and dark history, and how strange things really work"
+formats = ["short (45-60 s, 3D, vertical)"]
 audience_timezone = "Asia/Kolkata"   # daily report runs at 9 AM in this zone
 category_id = "27"                   # YouTube category: Education
 
@@ -20,35 +20,17 @@ channel_type = "education"           # template in src/channels/_templates/<type
 [files]
 # Paths relative to this folder
 style_guide = "style_guide.md"
-style_refs = "style_refs"
 art_style = "art/ART_STYLE.md"
-character_sheet = "art/character-sheet-georgian.pdf"
 title_patterns = "title_patterns.md"
 video_rules = "video_rules.md"
 
 [defaults]
-length_min = 10
-pace = "fast"
-words_per_minute = 150   # measured on our TTS
-
-[lengths]   # minutes -> narration word budget (+/- 5%)
-8 = 1200
-10 = 1500
-12 = 1800
-1 = 150     # Short cut-down only
+length_s = 55
+words_per_minute = 175               # spoken words over the whole film, measured on the cricket example
 
 [voice]
-provider = "manual"                  # manual (voice gate: owner voices in AI Studio) | worker | edge | gemini
-# worker: Gemini TTS behind our Cloudflare Worker. Key comes from env TTS_API_KEY, never here.
-worker_url = "https://nameless-violet-8430.utilapplication10.workers.dev"   # /tts is appended
-worker_voice = "Puck"                # the channel's narrator voice
-worker_max_chars = 9000              # worker refuses > 10,000 chars; keep headroom
-edge_voice = "en-US-ChristopherNeural"
-edge_rate = "+10%"
-gemini_model = "gemini-2.5-pro-preview-tts"
-gemini_voice = "Puck"                # same narrator as the worker
-gemini_style = "Warm, clear male history documentary narrator, medium-fast and conversational, curious and dry-witted. Read the short joke lines flat and deadpan."
-chunk_words = 550                    # Gemini works best under ~600 words per request
+name = "am_michael"                  # Kokoro voice: free, runs on this computer. Your own recording wins over it.
+speed = 1.1
 
 [report]
 outlier_multiple = 2.0               # flag videos >= 2x the channel's median views/day

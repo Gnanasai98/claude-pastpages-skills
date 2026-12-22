@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 RULE_LIMIT, OTHER_LIMIT = 150, 250
-SKIP = ("src/_unused/", "src/channels/_templates/", ".github/ISSUE_TEMPLATE/", "CHANGELOG.md")
+SKIP = ("src/channels/_templates/", ".github/ISSUE_TEMPLATE/", "CHANGELOG.md")
 DEF = re.compile(r"^\s*(?:[-*]|\d+\.|\|)\s*\*\*\[([A-Z]+-\d{2})\]\*\*")
 USE = re.compile(r"\[([A-Z]+-\d{2})\]")
 LINK = re.compile(r"\]\(([^)\s]+)\)")

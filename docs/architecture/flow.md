@@ -11,7 +11,7 @@ python pp.py status                   code: where is the episode, what is next
    ▼
 Claude writes / reviews               judgment, output goes to files in the episode folder
    ▼
-python pp.py stats                    code: word count, Script DNA checks
+python pp.py stats                    code: word budget and script checks
    ▼
 python pp.py stage <slug> script_review   + HANDOFF.md written
    ▼
@@ -25,7 +25,7 @@ STOP at the gate                      owner replies /approve or /revise <notes>
 `src/core/SKILL.md` ([GATE-00] to [GATE-07]).
 
 ```
-picked → script_review → script_approved → voice_needed → audio_done
+picked → script_review → script_approved → audio_done
        → storyboard_review → storyboard_approved → preview_review → preview_approved
        → video_review → video_approved → published (private only)
 ```
@@ -33,9 +33,9 @@ picked → script_review → script_approved → voice_needed → audio_done
 ## Data flow through the features
 
 ```
-research ── report + ideas ──► ideas ── title, length, pace ──► script
-script ── script.md ──► audio ── narration.wav, timings.json ──► storyboard
-storyboard ── beats.json, episode.json ──► video ── final.mp4 + QA ──► publish (private)
+research ── report + ideas ──► ideas ── title, length ──► script
+script ── script.md (numbered lines + SHOW notes) ──► audio ── site/lines.json, site/assets/*.mp3 ──► video
+video ── storyboard.jpg, editable page, <slug>-upload.mp4 + QA ──► publish (private)
 ```
 
 Everything an episode produces lands in its own `workspace/scripts/<slug>/` folder, and final renders

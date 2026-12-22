@@ -11,13 +11,7 @@ __pycache__/
 *.pyc
 .venv/
 
-# engine
-src/video/engine/node_modules/
-src/video/engine/out/
-src/video/engine/public/episodes/
-src/video/engine/public/art/
-src/video/engine/public/sfx/*
-!src/video/engine/public/sfx/README.md
+# engine: node_modules and the built libraries are in src/video/engine/.gitignore
 
 # media
 *.mp4

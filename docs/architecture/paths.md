@@ -9,6 +9,6 @@
 | `workspace()` | `$PP_WORKSPACE` or `ROOT/workspace` | reports, episodes, state, renders |
 | `episode_dir(slug)` | `workspace()/scripts/<slug>/` | one folder per video |
 | `channel()` | `SRC/channels/$PP_CHANNEL/` | the active channel profile |
-| `engine_dir()` | `SRC/video/engine/` | the Remotion project |
+| `engine_dir()` | `SRC/video/engine/` | the example film, its page and the renderer |
+| `site_dir(slug)` in `src/core/site.py` | `episode_dir(slug)/site/` | this episode's own film |
 
-`src/video/render.sh` mirrors this in shell (`SRC`, `ROOT`, `ENG`, `WS`).

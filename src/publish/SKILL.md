@@ -1,12 +1,11 @@
-# /publish: metadata, thumbnail brief, private upload (later scope)
+# /publish: metadata, cover brief, private upload
 
 Only after the owner approved the final video (`stage == video_approved`, [GATE-07]). Private only: [SAFE-01].
 
 1. **Metadata** (skip if `/metadata` already wrote it): follow `references/metadata.md` and `references/seo.md` (upstream), but titles follow the
    channel's `title_patterns.md`. Write `scripts/<slug>/metadata.json`:
-   `{"title", "description" (with a Sources line), "tags": [...], "hashtags": [...], "chapters": "0:00 ..."}`.
-   Chapters come from `beats.json` chapter starts (code: read the first beat of each chapter).
-2. **Thumbnail brief:** `references/thumbnail.md` + `thumbnail-ctr-guide.md`, in the channel's art style.
+   `{"title", "description" (with a Sources line), "tags": [...], "hashtags": [...]}`.
+2. **Cover:** `references/thumbnail.md` + `thumbnail-ctr-guide.md`, following `art/ART_STYLE.md` §6.
    Add `"thumbnail": "<path>"` to metadata.json if the owner supplies an image.
 3. `python pp.py publish <slug>` prints the request body (dry run). Show it to the owner.
 4. Only when the owner says upload: `python pp.py publish <slug> --confirm`. It uploads **private**,
@@ -18,8 +17,8 @@ Upstream's packaging skills, usable at any stage (no upload, no stage change). R
 - `/seo`: `references/seo.md` + `seo-playbook.md` -> `scripts/<slug>/seo.md` (keywords, title options).
 - `/metadata`: step 1 above -> `scripts/<slug>/metadata.json` plus the pre-publish checklist from
   `references/metadata.md` in `scripts/<slug>/metadata_checklist.md`.
-- `/thumbnail`: step 2 above -> `scripts/<slug>/thumbnail_brief.md`, in the thumbnail style of
-  `art/ART_STYLE.md` §6 (dark gothic illustration, not the video's style). 2-3 concepts, one recommended.
+- `/thumbnail`: step 2 above -> `scripts/<slug>/thumbnail_brief.md`, following
+  `art/ART_STYLE.md` §6. 2-3 concepts, one recommended.
 For a title that is not an episode yet, write to `$PP_WORKSPACE/growth/<date>-<command>.md`.
 Send the path and a 3-line summary. Stop. `/publish` reuses these files if they exist.
 

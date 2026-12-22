@@ -31,7 +31,7 @@ Read `[channel]` and `[growth]` in `src/channels/$PP_CHANNEL/channel.toml`: `nic
 numbers come from the latest `reports/*.md`. Ask only if a field is missing.
 
 ## House rules that win over upstream text
-- The channel folder (`style_guide.md`, `title_patterns.md`, `ART_STYLE.md`, `video_rules.md`) wins
+- The channel folder (`style_guide.md`, `title_patterns.md`, `art/ART_STYLE.md`, `video_rules.md`) wins
   over any generic upstream advice.
 - Cheap mode: upstream's "spawn 4 parallel agents" (audit, competitor) runs inline as one pass.
   Use parallel agents only when the owner asks for a "full" run.

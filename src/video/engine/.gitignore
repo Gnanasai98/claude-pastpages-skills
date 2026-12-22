@@ -1,0 +1,8 @@
+node_modules/
+# built from node_modules by `python pp.py setup`
+site/three.js
+site/rapier.js
+site/mediabunny.js
+tools/characters/data/
+# the example's sound, so a fresh copy plays
+!site/assets/*.mp3

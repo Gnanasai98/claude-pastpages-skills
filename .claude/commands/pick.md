@@ -1,5 +1,5 @@
 ---
-description: Lock a title, then show the length and pace menu
+description: Lock a title, then show the length menu
 argument-hint: <number or title>
 ---
 

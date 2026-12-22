@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Anton;src:url(assets/anton-latin-400-normal.woff2)}@font-face{font-family:InterV;font-weight:100 900;src:url(assets/inter-latin-wght-normal.woff2)}</style><canvas id=c></canvas><script type=module>
+import {makeFilm,W,H} from './film.js';
+const F=window.F=await makeFilm(document.getElementById('c')); const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d'),tx=document.createElement('canvas');tx.width=W;tx.height=H;const y=tx.getContext('2d');
+window.frame=(t,n=6,q=.95)=>{F.draw(t,n,Math.floor(t*30)*.7);F.text(y);x.drawImage(document.getElementById('c'),0,0,W,H);x.drawImage(tx,0,0);return o.toDataURL('image/jpeg',q)};
+window.wav=async()=>{const e=F.tl().end,c=new OfflineAudioContext(2,Math.ceil((e+.1)*48000),48000);await F.audio(c,0);const b=await c.startRendering(),L=b.getChannelData(0),R=b.getChannelData(1);const a=new Int16Array(L.length*2);for(let i=0;i<L.length;i++){a[i*2]=Math.max(-1,Math.min(1,L[i]))*32767;a[i*2+1]=Math.max(-1,Math.min(1,R[i]))*32767}let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+window.ok=1;
+</script>

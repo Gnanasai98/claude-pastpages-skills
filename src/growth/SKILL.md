@@ -19,5 +19,5 @@ reference the command names.
 3. Run the reference's steps **inline** (one pass). Its parallel-agent plan applies only when the
    owner says "full".
 4. Adapt the output to the channel: titles follow `title_patterns.md`, ideas fit `niche` and the
-   long-form-first format. `/calendar` slots are title ideas only; each still goes through `/pick`.
+   `formats` in `channel.toml`. `/calendar` slots are title ideas only; each still goes through `/pick`.
 5. Write the file, send its path and a 3-to-5-line summary. Stop. No gate is passed.

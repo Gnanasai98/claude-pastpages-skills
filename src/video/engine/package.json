@@ -1,27 +1,15 @@
 {
-  "name": "my-youtube-videos",
-  "version": "1.0.0",
+  "name": "film-engine",
   "private": true,
-  "description": "Animated YouTube videos made with Remotion",
-  "scripts": {
-    "dev": "remotion studio",
-    "render": "remotion render ChannelIntro out/channel-intro.mp4",
-    "render:all": "remotion render ChannelIntro out/channel-intro.mp4 && remotion render Shorts out/shorts-intro.mp4",
-    "upgrade": "remotion upgrade",
-    "lint": "tsc",
-    "render:test": "remotion render PastPagesTest out/past-pages-test.mp4",
-    "render:aviation": "remotion render AviationStory out/past-pages-full.mp4"
-  },
+  "description": "Bundles the browser libraries for the 3D film and drives Chrome to render it",
+  "scripts": { "build": "node tools/build.js" },
   "dependencies": {
-    "@remotion/cli": "4.0.547",
-    "@remotion/google-fonts": "4.0.547",
-    "@remotion/media-utils": "^4.0.547",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "remotion": "4.0.547"
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "mediabunny": "1.66.8",
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "@types/react": "19.0.0",
-    "typescript": "5.8.2"
+    "esbuild": "0.28.2",
+    "puppeteer-core": "23.11.1"
   }
 }
