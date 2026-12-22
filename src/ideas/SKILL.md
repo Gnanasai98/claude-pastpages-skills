@@ -5,7 +5,8 @@ Use the latest `reports/*.md` and snapshot for context (do not re-run the crawl)
 - **A. Timely (exactly 5):** each rides an anniversary in the next 2-3 weeks, a history news story
   (dig, wreck, museum find), or a competitor outlier. One line under each names the hook:
   "anniversary: 15 Nov 1325", "news: ..., date + link", or "outlier: channel, Nx usual".
-- **B. Evergreen (5 or more):** in the channel's niche (see `channel.toml` and `title_patterns.md`).
+- **B. Evergreen (5 or more):** in the channel's niche (see `channel.toml`).
+- Every title in A and B is built on a story pattern from the channel's `title_patterns.md`, with the pattern named beside it.
 - Your pick, and ask for `/pick <number>` or their own title.
 Every idea must be showable in 3D in under a minute: something that moves, opens, breaks or is built.
 Keep titles honest: nothing the script cannot pay off. Upstream's `references/ideate.md` has extra

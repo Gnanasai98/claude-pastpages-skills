@@ -6,7 +6,7 @@ Everything that makes a channel *that* channel lives in one folder here. The res
 src/channels/<name>/
   channel.toml        id, competitors, default length, narrator voice, report and publish settings
   style_guide.md      promise, Short structure, voice, honesty rules, banned phrases
-  title_patterns.md   title formulas and rules
+  title_patterns.md   story patterns, title wording and rules
   video_rules.md      pace, shots, physics, on-screen text, sound
   art/ART_STYLE.md    the look: people, places, light, type, covers
 ```

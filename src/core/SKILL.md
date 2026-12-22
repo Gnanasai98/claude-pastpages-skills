@@ -35,7 +35,7 @@ They write one file and stop. Each reads `src/core/references/upstream-map.md` f
 | `/shorts` `/repurpose` | `src/shorts/SKILL.md` |
 | `/youtube <sub-skill>` | upstream alias for any of the above (and `script`) |
 
-If a message is not one of these commands, ask which command is meant instead of improvising.
+A plain request for titles or video ideas ("give me titles") means `/ideas`. If any other message is not one of these commands, ask which command is meant instead of improvising.
 
 ## Channel
 The active channel is `src/channels/$PP_CHANNEL/` (default `past-pages`). Its `channel.toml` holds

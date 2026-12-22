@@ -10,10 +10,10 @@
 4. Write `reports/<today>.md` with:
    - **Your channel:** subscribers and change; table of recent videos (views, gained); 2-3 bullets on what it says.
    - **Competitors:** peers (what breaks out, formats repeating) and leaders, 2-4 bullets each.
-   - **Title ideas:** follow `src/ideas/SKILL.md` (A. 5 timely, B. 5+ evergreen) and the channel's `title_patterns.md`.
+   - **Title ideas:** follow `src/ideas/SKILL.md` (A. 5 timely, B. 5+ evergreen, each with its story pattern).
      Timely ideas need a web check of the anniversary or news date, with the link.
    - Your pick, and "reply `/pick <number>` or your own title".
-5. Deliver the report path and the 10 titles. Stop (gate 1).
+5. Deliver the report path and the 10 titles with their patterns. Stop (gate 1).
 
 Scheduling: run it daily at 9 AM in `channel.audience_timezone` as a fresh session with just "/report".
 

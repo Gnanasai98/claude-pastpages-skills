@@ -14,7 +14,8 @@ Only after the owner approved the final video (`stage == video_approved`, [GATE-
 ## Standalone: /seo, /metadata, /thumbnail [slug or title]
 Upstream's packaging skills, usable at any stage (no upload, no stage change). Read
 `src/core/references/upstream-map.md`, then only the named reference.
-- `/seo`: `references/seo.md` + `seo-playbook.md` -> `scripts/<slug>/seo.md` (keywords, title options).
+- `/seo`: `references/seo.md` + `seo-playbook.md` -> `scripts/<slug>/seo.md` (keywords, title options
+  with the story pattern named, from the channel's `title_patterns.md`).
 - `/metadata`: step 1 above -> `scripts/<slug>/metadata.json` plus the pre-publish checklist from
   `references/metadata.md` in `scripts/<slug>/metadata_checklist.md`.
 - `/thumbnail`: step 2 above -> `scripts/<slug>/thumbnail_brief.md`, following
