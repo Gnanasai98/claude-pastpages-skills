@@ -1,9 +1,9 @@
 {
-  "name": "youtube-history",
-  "version": "0.3.0",
-  "description": "Low-cost, gated pipeline for long-form history YouTube videos: daily report, title ideas, reviewed scripts, TTS narration, Remotion storyboard and render, private upload. Channel profile is swappable.",
+  "name": "past-pages-3d-shorts",
+  "version": "1.0.0",
+  "description": "Low-cost, gated pipeline for realistic 3D YouTube Shorts: daily report, title ideas, reviewed scripts, free local voice, physics-based 3D film, editable page, MP4 render, private upload. Channel profile is swappable.",
   "author": "Gnanasai98 (fork of AgriciDaniel/claude-youtube)",
   "license": "MIT",
-  "homepage": "https://github.com/Gnanasai98/claude-youtube-history",
+  "homepage": "https://github.com/Gnanasai98/claude-pastpages-skills",
   "commands": "./.claude/commands"
 }

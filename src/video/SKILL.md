@@ -1,26 +1,30 @@
-# /video: preview, full render, QA
+# /storyboard and /video: the 3D film
 
-The engine is Remotion 4 in `src/video/engine/` (one-time `python pp.py setup`; set `PP_ASSETS` to a folder
-holding `sfx/` because the music and sfx are not in git). Each step prints 1-3 lines.
+The film is code: `scripts/<slug>/site/film.js`, a copy of a finished example that this episode rewrites.
+Every step below is `python pp.py film <slug> <step>` and prints 1 to 3 lines.
 
-## Reuse, don't rebuild
-- House style (`art/ART_STYLE.md`): composition `WorldEpisode` in `src/video/engine/src/Paper/World.tsx`
-  (30 fps) plays `world_episode.json` shots: scene palette, camera move, actors (walk, arms, turn, expression,
-  talk, lie), props, crowd, bubble, title. Rig: `SheetRig.tsx`. Cast looks: `sheetCast.ts` (one line per look).
-  Example builder: `src/storyboard/examples/hanged_bodies_world_builder.py`.
-- Older papercraft player (not the house style): `SiegeEpisode.tsx` with `Peasant.tsx`, `siegeCast.ts` and
-  about 60 sets in `SiegeSets*.tsx`. Composition id via `PP_COMPOSITION`.
+## /storyboard (gate 5)
+1. Read `references/new-film.md`, the channel's `video_rules.md` and `art/ART_STYLE.md`. Read `script.md` with its
+   SHOW notes; they are the shot list.
+2. Write `shots.md`: one row per shot with line and word, what the viewer sees, camera, on-screen text, sound.
+   Name the example scene it reuses, or "new".
+3. Build the shots in `film.js`: the `shots` list first, then new scenes, props and physics.
+4. `stills` renders the middle of every shot into `storyboard.jpg`. View that ONE sheet, fix what fails
+   `qa_checklist.md`, then check only the fixed shots: `stills hook:.2,hook:.8`.
+5. `python pp.py stage <slug> storyboard_review`. Deliver `storyboard.jpg` and `shots.md`. Stop.
 
 ## /video preview (gate 6)
-`pp.py render <slug> bundle` (if episode.json changed) -> `pp.py render <slug> preview 60` -> look at
-`preview.mp4` once via a 1-frame-per-4-s sheet if needed -> fix by beat -> `pp.py stage <slug> preview_review`.
+1. Update the editor page to match the film (the "Editor page" section of `references/new-film.md`).
+2. Publish `scripts/<slug>/site/` as a private Claude Artifact with the `sample` and `downloads` capabilities, so the
+   owner can play the film and edit scenes, physics and words by prompt. Without artifact tools, give the owner
+   `python pp.py film <slug> preview`; the prompt box is off there, the other controls work.
+3. `python pp.py stage <slug> preview_review`. Send the link. Stop.
+4. The owner's edits come back as JSON from "Copy my edits". Save it to a file and run `edits <file>`. For notes
+   in words, change `film.js` and publish again.
 
 ## /video (full, gate 7)
-1. `pp.py render <slug> chunks` (renders missing chunks of ~87 s each; safe to re-run after a timeout),
-   then `join`, `mix`, `qa`, `small`.
-2. `qa` prints duration diff, black/frozen stretches, loudness, and writes `qa.png`. View that ONE sheet and
-   check `src/video/qa_checklist.md`. Look closer only at flagged frames.
-3. Fix with `pp.py render <slug> range <a> <b>` (re-renders seconds a..b into the master), then `mix`,
-   `small` again. Never re-render the whole video for a local note.
-4. `pp.py stage <slug> video_review`. Deliver `videos/<slug>/<slug>-upload.mp4` (masters over ~500 MB
-   can't be attached) and state honestly what still falls short. Stop. The owner uploads it.
+1. `render` draws every frame, mixes the sound and writes `videos/<slug>/<slug>-upload.mp4`. A 56 s film takes about
+   an hour on 4 CPU cores. It resumes after a stop, and draws everything again after any change in `site/`.
+2. `qa` checks length, loudness, black and frozen parts, and writes `qa.jpg`. View that ONE sheet against
+   `qa_checklist.md`.
+3. `python pp.py stage <slug> video_review`. Deliver the MP4 and say honestly what still falls short. Stop.

@@ -5,11 +5,13 @@
 The active channel is chosen by `PP_CHANNEL` (default `past-pages`). What each file in a profile holds
 and how to add a channel: `src/channels/README.md`. Rule: [STRUCT-04].
 
-## The render engine
+## The film engine
 
-`src/video/engine/` is a Remotion 4 (React + TypeScript) project. `render.sh` bundles it once, then
-renders stills, a preview, chunks, joins and mixes, each as one quiet step, so a failed chunk can be
-re-rendered alone and a bad range spliced with `rerender_range.sh` instead of a full re-render.
+`src/video/engine/site/` is a finished film in plain JavaScript modules: three.js draws it, Rapier runs the physics,
+and `mediabunny` makes an MP4 inside the browser. Each episode gets its own copy (`src/core/site.py`), so a topic can
+change anything without touching the engine. `index.html` is the editor page. `render.html` is what headless Chrome
+opens through `tools/shoot.js`: it draws any moment by time, so several workers share the frames and a stopped render
+resumes. Shots start on script words, so a new voice moves the cuts by itself.
 
 ## External services
 
@@ -17,8 +19,6 @@ re-rendered alone and a bad range spliced with `rerender_range.sh` instead of a 
 |---|---|---|
 | YouTube Data API | research, compare, publish | `YOUTUBE_API_KEY`, quota tracked in `src/core/youtube/quota_tracker.py` |
 | YouTube OAuth | publish (private upload), analytics | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` |
-| Cloudflare Worker TTS | audio (worker provider) | `TTS_API_KEY` |
-| Gemini TTS | audio (gemini provider) | `GEMINI_API_KEY` |
-| edge-tts | audio (default free provider) | none |
+| Kokoro voice model | audio | none; downloads once, then runs offline |
 
-Keys: [SAFE-02]. Quota and paid calls: [SAFE-03].
+Making a film calls no paid service. Keys: [SAFE-02]. Quota and paid calls: [SAFE-03].

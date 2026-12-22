@@ -1,5 +1,5 @@
 ---
-description: Render preview or full video, run QA, deliver
+description: Publish the editable page, or render the final MP4 and check it
 argument-hint: [preview]
 ---
 

@@ -2,7 +2,7 @@
 
 Each episode keeps scripts/<slug>/state.json. Every command reads it first and
 writes HANDOFF.md last, so a new short session can pick up from the handoff alone
-instead of replaying an old long thread (that replay is what made video one cost ~57M).
+instead of replaying an old long thread (that replay is what made video one cost ~57M tokens).
 """
 from __future__ import annotations
 
@@ -14,16 +14,15 @@ from core.config import channel, episode_dir, slugify, workspace
 
 # Stage order. Each "*_review" stage is an approval gate: only /approve moves past it.
 STAGES = [
-    ("picked", "length and pace chosen", "/script"),
+    ("picked", "title and length chosen", "/script"),
     ("script_review", "script delivered, waiting for approval", "/approve or /revise <notes>"),
     ("script_approved", "script approved", "/audio"),
-    ("voice_needed", "voice-over kit delivered, waiting for the owner's MP3/WAV", "save it as audio/voice.mp3 (or .wav), then /audio"),
-    ("audio_done", "narration and timings ready", "/storyboard"),
-    ("storyboard_review", "cast sheet, beat table and stills delivered, waiting for approval", "/approve"),
-    ("storyboard_approved", "storyboard approved", "/video preview"),
-    ("preview_review", "1-minute preview delivered, waiting for approval", "/approve"),
-    ("preview_approved", "preview approved", "/video"),
-    ("video_review", "full video rendered and QA'd, waiting for the owner", "/approve, then upload it yourself or /publish"),
+    ("audio_done", "voice, music and effects ready", "/storyboard"),
+    ("storyboard_review", "contact sheet of every shot delivered, waiting for approval", "/approve"),
+    ("storyboard_approved", "shots approved", "/video preview"),
+    ("preview_review", "editable page delivered, waiting for approval", "/approve, or edit the page and send your edits"),
+    ("preview_approved", "film approved", "/video"),
+    ("video_review", "final MP4 rendered and checked, waiting for the owner", "/approve, then upload it yourself or /publish"),
     ("video_approved", "video approved", "/publish (optional; uploads private only)"),
     ("published", "uploaded as private", "set it public in YouTube Studio"),
 ]
@@ -73,19 +72,20 @@ def resolve(slug: str | None) -> str:
     return s
 
 
-def create(title: str, minutes: int | None = None, pace: str | None = None) -> dict:
+def create(title: str, seconds: int | None = None) -> dict:
     ch = channel()
-    minutes = minutes or ch.data["defaults"]["length_min"]
-    pace = pace or ch.data["defaults"]["pace"]
+    seconds = seconds or ch.data["defaults"]["length_s"]
     slug = slugify(title)
     d = episode_dir(slug)
+    if state_path(slug).exists():
+        raise SystemExit(f"'{slug}' already exists at stage '{load(slug)['stage']}'. Continue it, or pick another title.")
     d.mkdir(parents=True, exist_ok=True)
-    st = {"slug": slug, "title": title, "channel": ch.slug, "minutes": minutes, "pace": pace,
-          "words": ch.words_for(minutes), "stage": "picked", "history": [{"stage": "picked", "at": _now()}],
+    st = {"slug": slug, "title": title, "channel": ch.slug, "seconds": seconds,
+          "words": ch.words_for(seconds), "stage": "picked", "history": [{"stage": "picked", "at": _now()}],
           "notes": []}
     (d / "brief.md").write_text(
-        f"# Brief\n- Title: {title}\n- Length: {minutes} min ({st['words']:,} words, +/-5%)\n"
-        f"- Pace: {pace}\n- Picked: {dt.date.today().isoformat()}\n")
+        f"# Brief\n- Title: {title}\n- Length: {seconds} s ({st['words']} words, +/-8%)\n"
+        f"- Picked: {dt.date.today().isoformat()}\n")
     save(st)
     return st
 
@@ -125,7 +125,7 @@ def write_handoff(st: dict) -> None:
     lines = [
         f"# {st['slug']} handoff",
         f"- Title: {st['title']}",
-        f"- Length: {st['minutes']} min ({st['words']:,} words), pace {st['pace']}, channel {st['channel']}",
+        f"- Length: {st['seconds']} s ({st['words']} words), channel {st['channel']}",
         f"- Stage: {st['stage']} ({what})",
         f"- Next: {nxt}",
         f"- Files: {', '.join(files) if files else 'none yet'}",

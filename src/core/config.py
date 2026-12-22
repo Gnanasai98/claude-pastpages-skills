@@ -8,7 +8,7 @@ Workspace layout:
   reports/<date>.md          daily report written by Claude
   state/snapshots/<date>.json  raw daily data from src/research/daily_snapshot.py
   scripts/<slug>/            one folder per video: brief, state.json, factsheet, drafts, reviews,
-                             script.md, narration, timings, episode.json, HANDOFF.md
+                             script.md, audio/, site/ (the film and its editor page), HANDOFF.md
   videos/<slug>/             final renders
 """
 from __future__ import annotations
@@ -22,7 +22,6 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent   # src/: feature folders (channels/, video/, ...)
 ROOT = SRC.parent                               # repo root: .env, workspace/
-REPO = SRC                                      # kept for older callers; code lives under src/
 
 
 def _load_dotenv() -> None:
@@ -58,9 +57,8 @@ class Channel:
     def competitors(self) -> list[dict]:
         return self.data.get("competitors", [])
 
-    def words_for(self, minutes: int) -> int:
-        lengths = {int(k): v for k, v in self.data.get("lengths", {}).items()}
-        return lengths.get(minutes, minutes * self.data["defaults"]["words_per_minute"])
+    def words_for(self, seconds: int) -> int:
+        return round(seconds * self.data["defaults"]["words_per_minute"] / 60)
 
 
 @lru_cache(maxsize=None)

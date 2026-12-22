@@ -8,7 +8,7 @@
    competitor outliers. Read only that JSON.
 3. If `run_vidiq_today` is true and vidIQ tools are available, run one outlier scan (credits are limited).
 4. Write `reports/<today>.md` with:
-   - **Your channel:** subscribers and change; long videos table (views, gained); 2-3 bullets on what it says.
+   - **Your channel:** subscribers and change; table of recent videos (views, gained); 2-3 bullets on what it says.
    - **Competitors:** peers (what breaks out, formats repeating) and leaders, 2-4 bullets each.
    - **Title ideas:** follow `src/ideas/SKILL.md` (A. 5 timely, B. 5+ evergreen) and the channel's `title_patterns.md`.
      Timely ideas need a web check of the anniversary or news date, with the link.

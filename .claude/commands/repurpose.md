@@ -1,5 +1,5 @@
 ---
-description: Repurposing plan: clips and cross-platform cuts from a video
+description: Repurposing plan: clips and cross-platform cuts from a long video
 ---
 
 Read `src/shorts/SKILL.md` only, and do the **/repurpose** step with arguments: $ARGUMENTS

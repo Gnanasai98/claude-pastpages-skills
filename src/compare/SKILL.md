@@ -15,7 +15,7 @@ the report. No subagents. Output: `$PP_WORKSPACE/compare/<name>/report.md` (copy
 | `/compare-channel <@handle or url> [vs <other>]` | `python pp.py compare channel <target> --vs ours` |
 | `/compare-channel-strats <@a> [<@b> ...]` | `python pp.py compare strats <targets>` (adds our channel) |
 
-One URL in `/compare-video` = compare it against our latest long video (find it in the channel summary or
+One URL in `/compare-video` = compare it against our latest video (find it in the channel summary or
 pass both). `vs` defaults to our channel.
 
 ## What works where (read `missing` before you judge)

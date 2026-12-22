@@ -3,17 +3,15 @@
 
 Each slash command in .claude/commands/ calls one of these, then Claude writes or reviews.
 
-  python pp.py setup                         install engine deps, copy channel art/sfx
+  python pp.py setup                         install and build the film engine (once per machine)
   python pp.py report                        daily data pull -> compact JSON (src/research/)
-  python pp.py pick "<title>" [--min 10] [--pace fast]   start an episode (src/ideas/)
+  python pp.py pick "<title>" [--sec 55]     start an episode (src/ideas/)
   python pp.py status [slug]                 stage, what is waiting, next command
   python pp.py approve [slug]                pass the current approval gate
   python pp.py stage <slug> <stage> [--note] set a stage (used by the skills)
-  python pp.py stats [slug] [file]           word count + Script DNA checks (src/script/)
-  python pp.py audio [slug] [--provider worker|edge|gemini|manual]   narration + timings (src/audio/)
-  python pp.py chunks [slug]                 voice-over kit for the manual voice gate (src/audio/)
-  python pp.py beats [slug]                  beats.json + beat table skeleton (src/storyboard/)
-  python pp.py render [slug] <step> [args]   src/video/render.sh steps (src/video/)
+  python pp.py stats [slug] [file]           word budget and script checks (src/script/)
+  python pp.py audio [slug] [--voice am_michael] [--speed 1.1]   voice, word times, music, effects (src/audio/)
+  python pp.py film <slug> shots|stills|preview|edits|render|qa  the 3D film (src/video/)
   python pp.py publish [slug] [--confirm]    upload PRIVATE (src/publish/)
   python pp.py quota                         YouTube API quota used today
   python pp.py docs                          check docs: rule IDs, copied lines, links, file sizes
@@ -39,7 +37,10 @@ from core.config import channel, episode_dir, workspace  # noqa: E402
 
 
 def cmd_setup(a):
-    subprocess.run(["bash", str(SRC / "video" / "render.sh"), "_", "setup"], check=True)
+    from core.config import engine_dir
+    from core.site import install
+    install()
+    print(f"film engine ready -> {engine_dir()}")
 
 
 def cmd_report(a):
@@ -47,8 +48,8 @@ def cmd_report(a):
 
 
 def cmd_pick(a):
-    st = episode.create(a.title, a.min, a.pace)
-    print(f"picked '{st['title']}' -> {episode_dir(st['slug'])}  ({st['minutes']} min, {st['words']} words, {st['pace']})")
+    st = episode.create(a.title, a.sec)
+    print(f"picked '{st['title']}' -> {episode_dir(st['slug'])}  ({st['seconds']} s, {st['words']} words)")
 
 
 def cmd_status(a):
@@ -82,6 +83,8 @@ def cmd_stats(a):
     slug = episode.resolve(a.slug)
     d = episode_dir(slug)
     f = d / a.file if a.file else max(d.glob("draft_v*.md"), key=lambda p: int(p.stem.split("_v")[1]), default=d / "script.md")
+    if not f.exists():
+        raise SystemExit(f"No draft at {f}. Write draft_v1.md first.")
     st = episode.load(slug)
     ch = channel()
     r = run(f, st["words"], ch.data["defaults"]["words_per_minute"], ch.file("style_guide"))
@@ -89,30 +92,16 @@ def cmd_stats(a):
 
 
 def cmd_audio(a):
-    from audio.tts import make
+    from audio.make import make
     slug = episode.resolve(a.slug)
-    r = make(slug, a.provider)
-    if r.get("voice_needed"):
-        episode.advance(slug, "voice_needed", "voice-over kit written")
-        print(json.dumps(r))
-        return
-    episode.advance(slug, "audio_done", f"narration {r['duration']} s via {r['provider']}")
-    print(json.dumps(r))
+    r = make(slug, episode.load(slug)["title"], a.voice, a.speed)
+    st = episode.advance(slug, "audio_done", f"{r['seconds']} s of speech, voice {r['voice']}")
+    print(f"{slug}: {r['lines']} lines, {r['seconds']} s of speech for a {st['seconds']} s target, voice {r['voice']}. Next: /storyboard")
 
 
-def cmd_chunks(a):
-    from audio.gemini_chunks import make
-    print(make(episode.resolve(a.slug)))
-
-
-def cmd_beats(a):
-    from storyboard.beats import make
-    print(json.dumps(make(episode.resolve(a.slug))))
-
-
-def cmd_render(a):
-    slug = episode.resolve(a.slug)
-    subprocess.run(["bash", str(SRC / "video" / "render.sh"), slug, a.step, *a.args], check=True)
+def cmd_film(a):
+    from video.film import main as film_main
+    film_main(a.args)
 
 
 def cmd_publish(a):
@@ -153,15 +142,13 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup").set_defaults(f=cmd_setup)
     sub.add_parser("report").set_defaults(f=cmd_report)
-    s = sub.add_parser("pick"); s.add_argument("title"); s.add_argument("--min", type=int); s.add_argument("--pace"); s.set_defaults(f=cmd_pick)
+    s = sub.add_parser("pick"); s.add_argument("title"); s.add_argument("--sec", type=int); s.set_defaults(f=cmd_pick)
     s = sub.add_parser("status"); s.add_argument("slug", nargs="?"); s.set_defaults(f=cmd_status)
     s = sub.add_parser("approve"); s.add_argument("slug", nargs="?"); s.set_defaults(f=cmd_approve)
     s = sub.add_parser("stage"); s.add_argument("slug"); s.add_argument("stage"); s.add_argument("--note"); s.set_defaults(f=cmd_stage)
     s = sub.add_parser("stats"); s.add_argument("slug", nargs="?"); s.add_argument("file", nargs="?"); s.set_defaults(f=cmd_stats)
-    s = sub.add_parser("audio"); s.add_argument("slug", nargs="?"); s.add_argument("--provider", choices=["worker", "edge", "gemini", "manual"]); s.set_defaults(f=cmd_audio)
-    s = sub.add_parser("chunks"); s.add_argument("slug", nargs="?"); s.set_defaults(f=cmd_chunks)
-    s = sub.add_parser("beats"); s.add_argument("slug", nargs="?"); s.set_defaults(f=cmd_beats)
-    s = sub.add_parser("render"); s.add_argument("slug"); s.add_argument("step"); s.add_argument("args", nargs="*"); s.set_defaults(f=cmd_render)
+    s = sub.add_parser("audio"); s.add_argument("slug", nargs="?"); s.add_argument("--voice"); s.add_argument("--speed", type=float); s.set_defaults(f=cmd_audio)
+    s = sub.add_parser("film", add_help=False); s.add_argument("args", nargs=argparse.REMAINDER); s.set_defaults(f=cmd_film)
     s = sub.add_parser("publish"); s.add_argument("slug", nargs="?"); s.add_argument("--confirm", action="store_true"); s.set_defaults(f=cmd_publish)
     sub.add_parser("quota").set_defaults(f=cmd_quota)
     sub.add_parser("docs").set_defaults(f=cmd_docs)

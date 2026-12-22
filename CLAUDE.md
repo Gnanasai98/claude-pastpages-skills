@@ -1,7 +1,7 @@
-# claude-youtube-history
+# claude-pastpages-skills
 
-A gated pipeline that turns a title into a finished long-form history video, built to be cheap in
-Claude credits. Start with `src/core/SKILL.md` (the router), then read only the feature folder the
+A gated pipeline that turns a title into a finished, realistic 3D YouTube Short with an editable page,
+built to be cheap in Claude credits. Start with `src/core/SKILL.md` (the router), then read only the feature folder the
 current command needs. This file is an index: each rule has one home, listed below.
 
 ## Where things are
@@ -18,7 +18,8 @@ current command needs. This file is an index: each rule has one home, listed bel
 | Code rules [CODE-xx] | [docs/rules/code.md](docs/rules/code.md) |
 | Doc and skill rules [DOCS-07+] | [docs/rules/docs.md](docs/rules/docs.md) |
 | Before you say "done" | [docs/checklists/done.md](docs/checklists/done.md) |
-| The channel's voice, art, titles, motion | `src/channels/past-pages/` |
+| Building a new film from the example | [src/video/references/new-film.md](src/video/references/new-film.md) |
+| The channel's voice, art, titles, film rules | `src/channels/past-pages/` |
 | Upstream file map | [UPSTREAM.md](UPSTREAM.md) |
 | What changed and when | [CHANGELOG.md](CHANGELOG.md) |
 
@@ -29,7 +30,7 @@ current command needs. This file is an index: each rule has one home, listed bel
 - **[SAFE-01]** Uploads are private only. Never publish publicly; the owner makes a video public.
 - **[SAFE-02]** No secrets in the repo or in output. Keys come from env vars (`.env`, see `.env.example`);
   add each new one to `.env.example` with an empty value. Never print a key, even partly.
-- **[SAFE-03]** Paid or quota-limited calls (YouTube API, TTS) go through the quota tracker or run on
+- **[SAFE-03]** Paid or quota-limited calls (YouTube API, vidIQ) go through the quota tracker or run on
   demand only.
 
 Gates are [GATE-00] to [GATE-07] in `src/core/SKILL.md`: never skip one unless the owner says so.
