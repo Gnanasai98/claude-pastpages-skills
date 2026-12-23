@@ -20,6 +20,15 @@ The length is chosen at the gate (`src/ideas/SKILL.md`). Default 55 seconds, 160
 
 For a history story, step 2 is the place and the person, and steps 4 to 7 are what happened and why.
 
+## First 10 seconds
+Our Studio numbers for 22 December 2026: about 4 in 10 viewers swipe away even our better Shorts, and the Moon Short's
+steepest drop came in seconds 4 to 10, during set-up talk.
+- Seconds 4 to 10 bring a second surprise or raise the stakes. Give the place, date or materials while something happens.
+- No line there only announces what comes next ("So what would that look like? First, ...").
+
+**On trial, not proven on our channel:** by second 4, show a person with something to lose. Let them fail once, then
+explain. Use it when the true story allows, and tell the owner. Keep or delete it once our own retention shows the result.
+
 ## Voice
 - Short sentences, one idea each. Median 6 to 8 words, none over 15.
 - Say what the viewer is looking at: "Now look at the air."

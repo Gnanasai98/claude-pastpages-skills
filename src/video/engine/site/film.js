@@ -11,7 +11,7 @@ const { clamp, lerp, sm, track } = PL, D = Math.PI / 180, V = (x, y, z) => new T
 export const W = 1080, H = 1920, FPS = 30;
 export const DEFAULT = {
   v: 5,
-  global: { sky: 'golden', kmh: 113, seam: 20, wear: .15, aim: -.02, len: 5.2, swing: 1, rkmh: 146, rwear: .9, raim: -.07, rlen: 3.2, rsky: 'sunset', exposure: 1, saturation: 1, contrast: 1, grain: 1, music: .62, sfx: .9, voice: 1, captions: true, labels: true, kitBowl: '#ffffff', kitBat: '#ffffff' },
+  global: { sky: 'golden', kmh: 113, seam: 20, wear: .15, aim: -.04, len: 5.2, swing: 1, rkmh: 146, rwear: .9, raim: -.07, rlen: 3.2, rsky: 'sunset', exposure: 1, saturation: 1, contrast: 1, grain: 1, music: .62, sfx: .9, voice: 1, captions: true, labels: true, kitBowl: '#ffffff', kitBat: '#ffffff' },
   gaps: [.12, .1, .12, .1, .1, .1, 1.75, .12, .85, .75, .35, .9], lines: {},
   shots: [
     { id: 'hook', scene: 'chase', line: 0, word: 0, label: '', slow: .47 },
