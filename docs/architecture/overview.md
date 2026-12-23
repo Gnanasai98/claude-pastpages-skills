@@ -48,6 +48,7 @@ src/
   video/       the 3D film: engine/ (example film, editor page, renderer), film.py, checklist
   publish/     metadata, cover brief, PRIVATE uploader, OAuth helper
   compare/     /compare-video, /compare-channel, /compare-channel-strats
+  reverse/     /reverse: measures a finished video (words, voice, music, effects, cuts, camera) and builds the breakdown page
   growth/      advisory commands: /audit /strategy /calendar /monetize
   shorts/      /shorts, /repurpose (plans clips from long videos)
 ```

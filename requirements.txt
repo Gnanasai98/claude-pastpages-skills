@@ -9,5 +9,8 @@ google-auth
 google-auth-oauthlib      # src/publish/get_token.py (run once on your own computer)
 # optional:
 # youtube-transcript-api  # src/research/youtube_data/fetch_transcript.py
-yt-dlp                    # compare: captions + storyboard frames (+ video on your own PC)
+yt-dlp                    # compare, reverse: captions + storyboard frames (+ video on your own PC)
 Pillow                    # compare: contact sheets
+faster-whisper            # reverse: the words and their times
+sherpa-onnx               # reverse: takes the voice out of the sound
+opencv-python-headless    # reverse: cuts, camera moves, frame sheets

@@ -19,6 +19,7 @@ resumes. Shots start on script words, so a new voice moves the cuts by itself.
 |---|---|---|
 | YouTube Data API | research, compare, publish | `YOUTUBE_API_KEY`, quota tracked in `src/core/youtube/quota_tracker.py` |
 | YouTube OAuth | publish (private upload), analytics | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` |
+| Whisper, Spleeter models | reverse | none; download once, then run offline |
 | Kokoro voice model | audio | none; downloads once, then runs offline |
 
 Making a film calls no paid service. Keys: [SAFE-02]. Quota and paid calls: [SAFE-03].

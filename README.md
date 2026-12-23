@@ -68,7 +68,7 @@ Rendering uses the CPU: about an hour for 56 seconds on 4 cores. It resumes if s
 | `/approve`, `/status` | Move on; see what is waiting |
 
 Channel advice, which never changes a video's stage: `/audit` `/strategy` `/calendar` `/monetize` `/analyze`
-`/competitor` `/compare-video` `/compare-channel` `/compare-channel-strats` `/seo` `/metadata` `/thumbnail` `/shorts`
+`/competitor` `/reverse` `/compare-video` `/compare-channel` `/compare-channel-strats` `/seo` `/metadata` `/thumbnail` `/shorts`
 `/repurpose` `/youtube`.
 
 The code behind them: `python pp.py --help`.
@@ -86,6 +86,7 @@ src/
   audio/           voice, word times, music, effects
   video/           the 3D film: engine/ (example film, editor page, renderer), film steps
   publish/         metadata, cover, private upload
+  reverse/         takes any finished video apart: script, voice, sound, shots
   growth/ compare/ shorts/     channel advice
 ```
 
