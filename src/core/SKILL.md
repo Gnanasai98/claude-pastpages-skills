@@ -1,6 +1,6 @@
 ---
 name: cinematic-3d-shorts
-description: Router for the 3D Shorts pipeline. Use for /report /ideas /pick /script /revise /approve /audio /storyboard /video /publish /status, and the upstream advisory commands (/audit /strategy /calendar /monetize /analyze /competitor /ideate /hook /seo /metadata /thumbnail /shorts /repurpose /youtube). Each command runs one stage, then stops at its approval gate.
+description: Router for the 3D Shorts pipeline. Use for /report /ideas /pick /script /revise /approve /audio /storyboard /video /publish /status, and the upstream advisory commands (/audit /strategy /calendar /monetize /analyze /competitor /ideate /hook /seo /metadata /thumbnail /shorts /repurpose /youtube), and /reverse to take a video apart. Each command runs one stage, then stops at its approval gate.
 ---
 
 # Pipeline router
@@ -21,6 +21,7 @@ Read this file, then ONLY the feature SKILL.md for the command you were given. D
 | `/publish` | `src/publish/SKILL.md` | `python pp.py publish` (dry run first) |
 | `/status` | this file | `python pp.py status` |
 | `/compare-video` `/compare-channel` `/compare-channel-strats` | `src/compare/SKILL.md` | `python pp.py compare ...` |
+| `/reverse <file or link>` | `src/reverse/SKILL.md` | `python pp.py reverse <file or link>` |
 
 ### Advisory commands (from upstream claude-youtube; no gate, no stage change)
 They write one file and stop. Each reads `src/core/references/upstream-map.md` for paths and context.

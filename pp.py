@@ -16,6 +16,7 @@ Each slash command in .claude/commands/ calls one of these, then Claude writes o
   python pp.py quota                         YouTube API quota used today
   python pp.py docs                          check docs: rule IDs, copied lines, links, file sizes
   python pp.py compare video|channel|strats ...   facts for the /compare-* commands (src/compare/)
+  python pp.py reverse <file|link> | build <name>   take a video apart for /reverse (src/reverse/)
   python pp.py yt channel|analytics|search|transcript|auth ...   upstream YouTube API scripts (src/research/)
 
 [slug] defaults to the most recently touched unfinished episode.
@@ -122,6 +123,11 @@ def cmd_compare(a):
     compare_main(a.args)
 
 
+def cmd_reverse(a):
+    from reverse.reverse import main as reverse_main
+    reverse_main(a.args)
+
+
 YT = {
     "channel": "research/youtube_data/fetch_channel_data.py",
     "analytics": "research/youtube_data/fetch_video_analytics.py",
@@ -153,6 +159,7 @@ def main():
     sub.add_parser("quota").set_defaults(f=cmd_quota)
     sub.add_parser("docs").set_defaults(f=cmd_docs)
     s = sub.add_parser("compare", add_help=False); s.add_argument("args", nargs=argparse.REMAINDER); s.set_defaults(f=cmd_compare)
+    s = sub.add_parser("reverse", add_help=False); s.add_argument("args", nargs=argparse.REMAINDER); s.set_defaults(f=cmd_reverse)
     s = sub.add_parser("yt", add_help=False); s.add_argument("args", nargs=argparse.REMAINDER); s.set_defaults(f=cmd_yt)
     a = p.parse_args()
     a.f(a)
