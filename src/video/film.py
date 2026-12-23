@@ -4,7 +4,9 @@
   python pp.py film <slug> stills [hook:.5,grip:.8] [--samples 4]    contact sheet (default: the middle of every shot)
   python pp.py film <slug> preview [--port 8770]          serve the editable page on this computer
   python pp.py film <slug> edits edits.json               make the page's "Copy my edits" the film's default
-  python pp.py film <slug> render [--workers 4] [--samples 7]        1080x1920 MP4; run again to resume
+  python pp.py film <slug> moves [shot,shot]              can real bodies do this? hands, wrists, arms, feet, jerks
+  python pp.py film <slug> swing                          solve the bat swing again after changing WANT in players.js
+  python pp.py film <slug> render [--workers 4] [--samples 7]        1080x1920 MP4; needs moves to pass; run again to resume
   python pp.py film <slug> qa                             length, loudness, black or frozen parts, contact sheet
 
 Edit the film in scripts/<slug>/site/film.js. How: src/video/references/new-film.md.
@@ -59,9 +61,13 @@ def serve(site: Path):
         s.shutdown()
 
 
-def shoot(env: dict, out: Path, *args) -> subprocess.Popen:
-    return subprocess.Popen(["node", str(engine_dir() / "tools" / "shoot.js"), str(out), *map(str, args)],
+def node(env: dict, tool: str, *args) -> subprocess.Popen:
+    return subprocess.Popen(["node", str(engine_dir() / "tools" / tool), *map(str, args)],
                             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+def shoot(env: dict, out: Path, *args) -> subprocess.Popen:
+    return node(env, "shoot.js", out, *args)
 
 
 def finish(p: subprocess.Popen) -> str:
@@ -124,8 +130,52 @@ def edits(a) -> None:
     print(f"{len(pj['shots'])} shots saved -> {film}")
 
 
+def last_edit(site: Path) -> float:
+    return max(f.stat().st_mtime for f in site.rglob("*") if f.is_file() and f.name not in LIBS)
+
+
+def check_moves(slug: str, only: str | None = None, workers: int = 1) -> tuple[list[str], Path]:
+    """Measure every person in every frame against what a body can do. Returns the failures, worst first, and the report."""
+    d, tmp = episode_dir(slug), []
+    with serve(site_dir(slug)) as env:
+        ids = [s[0] for s in info(env, d)["S"]]
+        if only and (wrong := set(only.split(",")) - set(ids)):
+            raise SystemExit(f"No shot called {', '.join(sorted(wrong))}. Shots: {', '.join(ids)}")
+        ids = [i for i in dict.fromkeys(ids) if not only or i in only.split(",")]
+        w = min(workers, len(ids))
+        tmp = [d / f"moves-{k}.json" for k in range(w)]
+        for p in [node(env, "moves.js", tmp[k], FPS, ",".join(ids[k::w])) for k in range(w)]:
+            finish(p)
+    shots = sorted((r for f in tmp for r in json.loads(f.read_text(encoding="utf-8"))), key=lambda r: ids.index(r["shot"]))
+    for f in tmp:
+        f.unlink()
+    out = d / ("moves-part.json" if only else "moves.json")
+    out.write_text(json.dumps(shots, indent=1), encoding="utf-8")
+    fails = [(e["bad"] / e["n"], f"{r['shot']}, {who}: {name} ({e['worst']}, limit {e['lim']}, at {e['at']} s)")
+             for r in shots for who, g in r["people"].items() for name, e in g.items()]
+    return [text for _, text in sorted(fails, key=lambda f: -f[0])], out
+
+
+def moves(a) -> None:
+    fails, out = check_moves(a.slug, a.only, a.workers)
+    if fails:
+        raise SystemExit(f"{len(fails)} movement checks fail -> {out}\n" + "; ".join(fails[:3]))
+    print(f"every movement check passes -> {out}")
+
+
+def swing(a) -> None:
+    out = site_dir(a.slug) / "swing.js"
+    with serve(site_dir(a.slug)) as env:
+        log = finish(node(env, "bake_swing.js", out))
+    print(f"{log.strip()} -> {out}  Now run: python pp.py film {a.slug} moves")
+
+
 def render(a) -> None:
     d, site = episode_dir(a.slug), site_dir(a.slug)
+    edited, checked = last_edit(site), d / "moves.json"
+    if not a.skip_moves and not (checked.exists() and checked.stat().st_mtime > edited
+                                 and not any(g for r in json.loads(checked.read_text(encoding="utf-8")) for g in r["people"].values())):
+        moves(argparse.Namespace(slug=a.slug, only=None, workers=a.workers))    # stops here when a check fails
     frames = d / "frames"
     frames.mkdir(exist_ok=True)
     done = frames / "samples.txt"
@@ -133,7 +183,6 @@ def render(a) -> None:
         shutil.rmtree(frames)
         frames.mkdir()
     done.write_text(str(a.samples))
-    edited = max(f.stat().st_mtime for f in site.rglob("*") if f.is_file() and f.name not in LIBS)
     for f in frames.glob("f_*.jpg"):                 # a stale or half-written frame is drawn again
         if f.stat().st_mtime < edited or f.read_bytes()[-2:] != b"\xff\xd9":
             f.unlink()
@@ -198,7 +247,13 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("edits")
     s.add_argument("file")
     s.set_defaults(f=edits)
+    s = sub.add_parser("moves")
+    s.add_argument("only", nargs="?", help="shot names, comma separated")
+    s.add_argument("--workers", type=int, default=cores)
+    s.set_defaults(f=moves)
+    sub.add_parser("swing").set_defaults(f=swing)
     s = sub.add_parser("render")
+    s.add_argument("--skip-moves", action="store_true", help="only when the owner says so")
     s.add_argument("--workers", type=int, default=cores)
     s.add_argument("--samples", type=int, default=7)
     s.set_defaults(f=render)

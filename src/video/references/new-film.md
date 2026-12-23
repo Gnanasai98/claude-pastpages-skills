@@ -9,6 +9,8 @@ and all edits happen there. Keep the engine parts, replace the topic parts.
 | `film.js` | Keep `timeline`, `F.draw`, `F.text`, `F.audio`; replace `DEFAULT.shots`, `SCENES`, `SH` and `F.cues` |
 | `players.js` | Keep the human rig (`Player`, `arm`, `look`, `mood`, `curl`); replace cricket moves and kit |
 | `rig.js` | Keep: joints, muscles and cloth folds |
+| `grip.js` | Keep: fixes two hands on a bat handle and scores how strained an arm is |
+| `swing.js` | Written by `python pp.py film <slug> swing`; never edit by hand |
 | `world.js` | Keep skies and light; replace the stadium when the topic is elsewhere |
 | `phys.js` | Keep the Rapier setup; replace the ball delivery with this topic's bodies, in metres and kilograms |
 | `ball.js`, `air.js` | Topic props: the ball and the airflow. Replace, or reuse for another ball |
@@ -52,7 +54,16 @@ and all edits happen there. Keep the engine parts, replace the topic parts.
 ## New people or moves
 People move like real ones: start from a captured clip (`run`, `trot`, `listen`, `explain`, `argue`, `joy`, `pitch` in
 `clips.json`), or key the move from published joint measurements, as `bowl` and `drive` do. Note the source in the
-factsheet. `stand` plants both feet; check feet, wrists and grips on the stills.
+factsheet. `stand` plants both feet.
+
+- Run `python pp.py film <slug> moves <shot>` after every new pose. It names the person, the joint, the worst value,
+  its limit and the second it happens. The limits are at the top of `src/video/engine/tools/moves.js`.
+- `holdBat` closes both hands on the handle and keeps them there. Never pose the hands of a batter one by one. Without
+  elbow angles it takes the easiest ones for that moment, which suits a still pose.
+- A new swing: change the wanted path `WANT` in `players.js`, then run `swing`. It bends that path as little as it can
+  until real arms can follow, and writes `swing.js`.
+- One stance to another: blend with `snap` and `mix`, or slerp the hand. Blending direction numbers makes hands flip.
+- Set `player.noStumps = true` for a batter who is not standing at the stumps.
 
 `src/video/engine/tools/characters/` rebuilds the three GLB people and `clips.json`. It reads two free downloads, both
 placed in its git-ignored `data/` folder: the npm package `ara3d-data@1.4.0` unpacked to `ara3d-data/package/` (only

@@ -9,9 +9,12 @@ Every step below is `python pp.py film <slug> <step>` and prints 1 to 3 lines.
 2. Write `shots.md`: one row per shot with line and word, what the viewer sees, camera, on-screen text, sound.
    Name the example scene it reuses, or "new".
 3. Build the shots in `film.js`: the `shots` list first, then new scenes, props and physics.
-4. `stills` renders the middle of every shot into `storyboard.jpg`. View that ONE sheet, fix what fails
+4. `moves` measures every person in every frame against what a real body can do: hands on the bat, wrists, elbows,
+   arms, feet, jerks. Fix the pose until it passes, before anyone looks at a picture. `render` runs it again and stops
+   on a failure; `--skip-moves` only when the owner says so.
+5. `stills` renders the middle of every shot into `storyboard.jpg`. View that ONE sheet, fix what fails
    `qa_checklist.md`, then check only the fixed shots: `stills hook:.2,hook:.8`.
-5. `python pp.py stage <slug> storyboard_review`. Deliver `storyboard.jpg` and `shots.md`. Stop.
+6. `python pp.py stage <slug> storyboard_review`. Deliver `storyboard.jpg` and `shots.md`. Stop.
 
 ## /video preview (gate 6)
 1. Update the editor page to match the film (the "Editor page" section of `references/new-film.md`).
