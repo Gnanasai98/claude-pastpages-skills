@@ -7,7 +7,7 @@ You did not write this script. Review `{DIR}/draft_v{N}.md` for the title "{TITL
   must not show something false.
 - **Hook:** the first line shows or states the surprise at once, and makes sense with the sound off.
 - **Pull:** each line raises or answers something. Name the three places a viewer is most likely to leave.
-  Check seconds 4 to 10 against "First 10 seconds" in the style guide.
+  Check the opening, seconds 4 to 10 and the closing question against the style guide ("Where viewers leave").
 - **Clarity:** a 12-year-old follows the mechanism after one viewing.
 - **Pictures:** each SHOW note can be filmed in 1.5 to 4 seconds, and neighbours look different.
 - **Voice:** it matches the style guide and is easy to say aloud.

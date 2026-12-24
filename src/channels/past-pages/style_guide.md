@@ -9,20 +9,24 @@ The length is chosen at the gate (`src/ideas/SKILL.md`). Default 55 seconds, 160
 
 ## Short structure
 1. **Hook (line 1).** Show the surprise while it happens, then name the secret: "This ball just bent in mid-air. And the
-   secret is this line of stitches." No greeting, date or background first.
+   secret is this line of stitches." The first picture is something that looks impossible. No greeting, date or
+   background first.
 2. **Look inside (lines 2 to 3).** What the thing is made of, in the order the film takes it apart.
 3. **The action (line 4).** A person uses it. Say the one detail that matters.
-4. **How it works (lines 5 to 7).** One cause per line, each with its own picture. End by naming the idea: "That's swing."
+4. **How it works (lines 5 to 7).** One cause per line, each with its own picture. Name the idea ("That's swing.")
+   only with a new open question in the same line, and hold the main answer until near the end.
 5. **Why people care (line 8).** What someone does because of it.
 6. **The twist (lines 9 to 10).** "But..." and the rule flips or reaches further than expected.
 7. **Stakes (line 11).** What it feels like for the person facing it.
-8. **Question (last line).** A real either-or question the viewer can answer in the comments.
+8. **Question (last line).** A real either-or question the viewer can answer in the comments. Ask it in about
+   2 seconds over the last action shot, never over a still or empty picture.
 
 For a history story, step 2 is the place and the person, and steps 4 to 7 are what happened and why.
 
-## First 10 seconds
-Our Studio numbers for 22 December 2026: about 4 in 10 viewers swipe away even our better Shorts, and the Moon Short's
-steepest drop came in seconds 4 to 10, during set-up talk.
+## Where viewers leave
+Our Studio numbers for 22 to 24 December 2026: the biggest losses are in seconds 4 to 10 and at the closing question.
+The swing Short also lost about 10 points right after "That's swing". Few Shorts have been measured, so check these
+rules against the retention of each new one.
 - Seconds 4 to 10 bring a second surprise or raise the stakes. Give the place, date or materials while something happens.
 - No line there only announces what comes next ("So what would that look like? First, ...").
 
