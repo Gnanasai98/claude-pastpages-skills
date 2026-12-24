@@ -2,6 +2,7 @@
 
 One dated line per change to rules, skills, docs or structure. Newest first. Name the rule IDs touched.
 
+- 2026-12-23: New `pp.py film <slug> moves` measures every person in every frame (hands on the bat, wrists, elbows, arms, feet, jerks) and `render` stops when a check fails. The batter's grip and swing are rebuilt (`grip.js`, `swing.js`, solved by `pp.py film <slug> swing`), with new gloves; the example film went from 113 failed checks to none. No rule IDs changed.
 - 2026-12-23: New `/reverse` command (`src/reverse/`, `pp.py reverse`): takes a video file or YouTube link apart into script, voice, music, effects, shots and a reusable recipe. Shared YouTube helpers moved from `src/compare/compare.py` to `src/core/youtube/api.py`. No rule IDs changed.
 - 2026-12-23: The film engine's people now use captured and measured human movement, with better joints, feet and cloth (`rig.js`, new `players.js` and `clips.json`, `mocap.py`). The style guide gains "First 10 seconds" from our Studio numbers, plus one opening on trial; the reviewer checks it. The example's `aim` moved 2 cm so the ball still breaks two stumps. No rule IDs changed.
 - 2026-12-22: Every suggested title is now built on one of five story patterns (the fix that backfires, how X became Y, it keeps getting worse, rule out the suspects, turn up one number) and names it; home is the channel `title_patterns.md`, older formulas stay as optional wording. `/ideas`, `/report` and `/seo` point to it, and a plain request for titles now runs `/ideas`. No rule IDs changed.

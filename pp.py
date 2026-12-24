@@ -11,7 +11,7 @@ Each slash command in .claude/commands/ calls one of these, then Claude writes o
   python pp.py stage <slug> <stage> [--note] set a stage (used by the skills)
   python pp.py stats [slug] [file]           word budget and script checks (src/script/)
   python pp.py audio [slug] [--voice am_michael] [--speed 1.1]   voice, word times, music, effects (src/audio/)
-  python pp.py film <slug> shots|stills|preview|edits|render|qa  the 3D film (src/video/)
+  python pp.py film <slug> shots|stills|preview|edits|moves|swing|render|qa  the 3D film (src/video/)
   python pp.py publish [slug] [--confirm]    upload PRIVATE (src/publish/)
   python pp.py quota                         YouTube API quota used today
   python pp.py docs                          check docs: rule IDs, copied lines, links, file sizes
