@@ -2,6 +2,7 @@
 
 One dated line per change to rules, skills, docs or structure. Newest first. Name the rule IDs touched.
 
+- 2026-12-26: New rule [SKILL-01] in `CLAUDE.md`: check the repo's commands, the saved account skills and the project files before saying which skills we have. Added because `/monetize` was reported missing when it is here.
 - 2026-12-24: Style guide: open on something that looks impossible, hold the main answer until near the end, and ask the closing question in about 2 seconds over the last action shot. "First 10 seconds" is now "Where viewers leave", with the 22 to 24 December numbers. No rule IDs changed.
 - 2026-12-23: New `pp.py film <slug> moves` measures every person in every frame (hands on the bat, wrists, elbows, arms, feet, jerks) and `render` stops when a check fails. The batter's grip and swing are rebuilt (`grip.js`, `swing.js`, solved by `pp.py film <slug> swing`), with new gloves; the example film went from 113 failed checks to none. No rule IDs changed.
 - 2026-12-23: New `/reverse` command (`src/reverse/`, `pp.py reverse`): takes a video file or YouTube link apart into script, voice, music, effects, shots and a reusable recipe. Shared YouTube helpers moved from `src/compare/compare.py` to `src/core/youtube/api.py`. No rule IDs changed.
