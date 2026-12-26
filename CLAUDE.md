@@ -25,6 +25,13 @@ current command needs. This file is an index: each rule has one home, listed bel
 
 `pp.py` is the single entry point for all code. `.claude/commands/` holds the slash commands.
 
+## "What skills do we have?" (home of SKILL)
+
+- **[SKILL-01]** This repo's slash commands are skills we have. Before you list our skills, or say we do or
+  don't have one, check all three places: the command tables in `src/core/SKILL.md` (files in
+  `.claude/commands/`), the skills saved in the owner's Claude account, and the project files folder
+  `/mnt/project-files/skills/`. Never answer "no" from one place alone; if you couldn't check one, say so.
+
 ## Safety rules (home of SAFE)
 
 - **[SAFE-01]** Uploads are private only. Never publish publicly; the owner makes a video public.

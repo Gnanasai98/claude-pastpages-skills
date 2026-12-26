@@ -20,7 +20,7 @@ because every session reads it.
 
 | Area | Home |
 |---|---|
-| SAFE, DOCS-01..06 (edit protocol) | `CLAUDE.md` |
+| SAFE, SKILL, DOCS-01..06 (edit protocol) | `CLAUDE.md` |
 | GATE, COST | `src/core/SKILL.md` |
 | STRUCT | [structure.md](structure.md) |
 | CODE | [code.md](code.md) |
